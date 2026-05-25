@@ -1,12 +1,18 @@
 export const theme = {
     token: {
-        colorPrimary: "#e53935",
+        colorPrimary: "#1677ff",
     },
     components: {
         Button: {
-            borderRadius: 0,
-            borderRadiusLG: 0,
-            borderRadiusSM: 0,
+            borderRadius: 6,
+            borderRadiusLG: 8,
+            borderRadiusSM: 4,
+        },
+        Table: {
+            headerBg: "#001529",
+            headerColor: "#ffffff",
+            rowHoverBg: "#e6f4ff",
+            cellPaddingBlock: 8,
         },
     },
 };
