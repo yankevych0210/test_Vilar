@@ -46,9 +46,16 @@ function ChartPage() {
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ 
+                display: 'flex', 
+                flexDirection: 'row',
+                justifyContent: 'space-between', 
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '16px'
+            }}>
                 <Title level={2} style={{ margin: 0 }}>Графік ціни (7 днів)</Title>
-                <Space>
+                <Space style={{ flexWrap: 'wrap' }}>
                     <Segmented 
                         options={coinOptions} 
                         value={coin} 
