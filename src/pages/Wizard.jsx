@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Typography, Form, Input, Select, InputNumber, Button, Descriptions, Card } from "antd";
+import { Typography, Form, Input, Select, InputNumber, Button, Descriptions, Card, App } from "antd";
 
 const { Title } = Typography;
 
@@ -12,6 +12,7 @@ const countryOptions = [
 ];
 
 function Wizard() {
+    const { message } = App.useApp();
     const [form] = Form.useForm();
     const [submittedData, setSubmittedData] = useState(null);
     const [submittable, setSubmittable] = useState(false);
@@ -26,6 +27,7 @@ function Wizard() {
 
     const onFinish = (values) => {
         setSubmittedData(values);
+        message.success('Форма успішно відправлена!');
     };
 
     const handleReset = () => {

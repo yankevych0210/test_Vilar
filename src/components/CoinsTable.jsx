@@ -78,7 +78,7 @@ const CoinsTable = ({ data, isLoading, isFetching, pagination }) => {
             rowKey="id"
             loading={isLoading || isFetching}
             pagination={pagination || false}
-            scroll={{ y: 500 }}
+            scroll={{ x: 800, y: 500 }}
             sticky
         />
     );

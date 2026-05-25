@@ -11,5 +11,6 @@ export const useCoins = (page = 1, perPage = 50) => {
             return response.json();
         },
         placeholderData: keepPreviousData,
+        retry: 1,
     });
 };

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Typography, Segmented, Button, Spin, Space } from "antd";
+import { Typography, Segmented, Button, Spin, Space, Result, App } from "antd";
 import { SyncOutlined } from "@ant-design/icons";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { useCoinChart } from "../hooks/useCoinChart.js";
@@ -13,15 +13,34 @@ const coinOptions = [
 ];
 
 function ChartPage() {
+    const { message } = App.useApp();
     const [coin, setCoin] = useState('bitcoin');
-    const { data, isLoading, refetch } = useCoinChart(coin);
+    const { data, isLoading, isError, refetch } = useCoinChart(coin);
     const [isManualRefetching, setIsManualRefetching] = useState(false);
 
     const handleRefetch = async () => {
         setIsManualRefetching(true);
-        await refetch();
+        const res = await refetch();
         setIsManualRefetching(false);
+        if (res.isSuccess) {
+            message.success('Дані успішно оновлено');
+        }
     };
+
+    if (isError && !data) {
+        return (
+            <Result
+                status="error"
+                title="Помилка завантаження графіка"
+                subTitle="Можливо, перевищено ліміт запитів до CoinGecko API."
+                extra={[
+                    <Button type="primary" key="console" onClick={() => refetch()}>
+                        Спробувати ще раз
+                    </Button>
+                ]}
+            />
+        );
+    }
 
     const showLoaderOnChart = isLoading || isManualRefetching;
 

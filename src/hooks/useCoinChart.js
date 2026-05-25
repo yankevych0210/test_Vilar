@@ -20,5 +20,6 @@ export const useCoinChart = (coinId) => {
             });
         },
         refetchInterval: 15000,
+        retry: 1,
     });
 };
