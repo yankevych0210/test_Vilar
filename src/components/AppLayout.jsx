@@ -88,7 +88,11 @@ function AppLayout() {
                     <Content
                         style={{
                             margin: 0,
+                            padding: isMobile ? 16 : 24,
                             minHeight: 280,
+                            background: "#ffffff",
+                            borderRadius: 12,
+                            minWidth: 0
                         }}
                     >
                         <Outlet />
