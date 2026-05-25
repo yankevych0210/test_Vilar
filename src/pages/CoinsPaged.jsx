@@ -39,7 +39,7 @@ function CoinsPaged() {
                     total: 400,
                     onChange: (newPage) => setPage(newPage),
                     showSizeChanger: false,
-                    position: ["bottomCenter"]
+                    placement: ["bottomCenter"]
                 }}
             />
         </div>

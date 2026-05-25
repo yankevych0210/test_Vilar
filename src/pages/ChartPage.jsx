@@ -71,7 +71,7 @@ function ChartPage() {
                 </Space>
             </div>
 
-            <div style={{ height: 400, position: 'relative', marginTop: 16 }}>
+            <div style={{ width: '100%', minWidth: 0, height: 400, position: 'relative', marginTop: 16 }}>
                 {showLoaderOnChart && (
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', background: 'rgba(255,255,255,0.7)', zIndex: 10 }}>
                         <Spin size="large" />
@@ -79,7 +79,7 @@ function ChartPage() {
                 )}
                 
                 {data && (
-                    <ResponsiveContainer width="100%" height="100%">
+                    <ResponsiveContainer width="99%" height="100%">
                         <LineChart data={data} margin={{ top: 10, right: 10, left: 40, bottom: 20 }}>
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis 
