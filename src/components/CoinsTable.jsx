@@ -33,7 +33,7 @@ const columns = [
         title: 'Назва',
         key: 'name',
         render: (_, record) => (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
                 <img src={record.image} alt={record.name} width={24} height={24} />
                 <Text strong>{record.name}</Text>
                 <Text type="secondary" style={{ textTransform: 'uppercase' }}>{record.symbol}</Text>
@@ -79,7 +79,7 @@ const CoinsTable = ({ data, isLoading, isFetching, pagination }) => {
             loading={isLoading || isFetching}
             pagination={pagination || false}
             scroll={{ x: 800, y: 500 }}
-            sticky
+            sticky={{ offsetHeader: 64 }}
         />
     );
 };
